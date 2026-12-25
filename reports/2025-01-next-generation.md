@@ -13,7 +13,7 @@
 
 # High Risk Findings
 
-## <a id='H-01'></a>H-01. Missing Zero Address Validation in transferWithAuthorization            
+## <a id='H-01'></a>H-01. Insecure domainSeparator Usage
 
 ### Finding description and impact
 
@@ -65,7 +65,7 @@ Implement the Forwarder to meet EIP-712 requirements.
 
 # Medium Risk Findings
 
-## <a id='M-01'></a>M-01. Missing Zero Address Validation in transferWithAuthorization
+## <a id='M-01'></a>M-01. Missing Deadline and minGasLessFee Check in Forwarder Contract
 
 ### Finding description and impact
 
@@ -162,7 +162,7 @@ function execute(
 
 # Low Risk Findings
 
-## <a id='H-01'></a>H-01. Missing Override for Approve and Permit in RToken            
+## <a id='L-01'></a>L-01. Missing Zero Address Validation in transferWithAuthorization
 
 ### Finding description and impact
 
