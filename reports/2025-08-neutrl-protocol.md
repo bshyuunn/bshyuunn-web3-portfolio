@@ -1,5 +1,7 @@
 # Neutrl Protocol - Findings Report
 
+[Official competition report (M-1)](https://docs.neutrl.fi/pdf/2025.09.12%20-%20Final%20-%20Neutrl%20Public%20Audit%20Contest%20Report.pdf#page=4)
+
 # Table of contents
 - ## Medium Risk Findings
     - ### [M-01. FULL_RESTRICTED user can stake on behalf of others](#M-01)
@@ -13,13 +15,13 @@
 
 ### Summary
 
-The missing check on the `caller` in the [_deposit](https://github.com/sherlock-audit/2025-08-neutrl-protocol-bshyuunn/blob/64cdc3f8d4cd3f41dfb74928dcb5e3ff264261bd/contracts/src/sNUSD.sol#L337) function will cause a violation of the intended staking restriction for `FULL_RESTRICTED` users, as a `FULL_RESTRICTED` user can stake NUSD and mint sNUSD to any other address by setting the `receiver` to a non-restricted address.
+The missing check on the `caller` in the [_deposit](https://docs.neutrl.fi/pdf/2025.09.12%20-%20Final%20-%20Neutrl%20Public%20Audit%20Contest%20Report.pdf#page=4) function will cause a violation of the intended staking restriction for `FULL_RESTRICTED` users, as a `FULL_RESTRICTED` user can stake NUSD and mint sNUSD to any other address by setting the `receiver` to a non-restricted address.
 
 Note: Due to the internal `_update` function, a `FULL_RESTRICTED` user cannot mint sNUSD to themselves (i.e., cannot receive sNUSD directly), but they can still stake on behalf of others, which violates the intended restriction.
 
 ### Root Cause
 
-**In contracts/src/sNUSD.sol, the [_deposit](https://github.com/sherlock-audit/2025-08-neutrl-protocol-bshyuunn/blob/64cdc3f8d4cd3f41dfb74928dcb5e3ff264261bd/contracts/src/sNUSD.sol#L337) function does not check if the caller has `FULL_RESTRICTED_STAKER_ROLE`.**
+**In contracts/src/sNUSD.sol, the [_deposit](https://docs.neutrl.fi/pdf/2025.09.12%20-%20Final%20-%20Neutrl%20Public%20Audit%20Contest%20Report.pdf#page=4) function does not check if the caller has `FULL_RESTRICTED_STAKER_ROLE`.**
 
 ```solidity
 function _deposit(address caller, address receiver, uint256 assets, uint256 shares) internal override {
@@ -49,7 +51,7 @@ function _deposit(address caller, address receiver, uint256 assets, uint256 shar
 
 The `FULL_RESTRICTED` user cannot stake for themselves, but can still stake for others, violating the intended restriction that `FULL_RESTRICTED` users "cannot stake".
 
-This is explicitly stated in the [README](https://github.com/sherlock-audit/2025-08-neutrl-protocol-bshyuunn/blob/64cdc3f8d4cd3f41dfb74928dcb5e3ff264261bd/README.md?plain=1#L102):
+This was explicitly stated in the contest README (original repository is no longer publicly accessible):
 
 > 7. Role Consistency
 Property: FULL_RESTRICTED users cannot transfer and stake/unstake, SOFT_RESTRICTED cannot stake
